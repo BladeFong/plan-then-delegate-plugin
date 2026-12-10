@@ -98,7 +98,7 @@ description: >
 
 **待确认问题转述**：任何子代理返回中含「## 待确认问题」时，主代理原样转述给用户——不替用户回答、不改写或增删选项、不替子代理补充信息；拿到答复后 `SendMessage(to: agent_id)` 回原子代理继续。
 
-**审查循环（可选、严格串行）**：auto 模式下实现可并行，**审查不并行**——启用时（分发前询问用户一次，CLAUDE.md / 项目记忆声明默认的按声明执行），所有 impl-agent 返回并过轻量校验后，逐个 F 冷启动配对 review-agent（`subagent_type: plan-then-delegate:review-agent`）审查、主持返工，一对 F-R 闭环再下一对。R 的行为规则在 agent 配置内（只读不改码、预装 code-review-excellence）；两轮返工仍不通过，停下交用户裁决。
+**审查循环（可选、严格串行）**：auto 模式下实现可并行，**审查不并行**——启用时（分发前询问用户一次，CLAUDE.md / 项目记忆声明默认的按声明执行），所有 impl-agent 返回并过轻量校验后，逐个 F 冷启动配对 review-agent（`subagent_type: plan-then-delegate:review-agent`）审查、主持返工，一对 F-R 闭环再下一对。R 的行为规则在 agent 配置内（只读不改码、预装 code-review-skill）；两轮返工仍不通过，停下交用户裁决。
 
 如果反馈正常，起下一个实现子代理处理下一个问题；否则澄清问题，必要时向用户提问，然后调整让 prompt 只包含最新状况，让子代理返工，子代理返回结果后，重新进入第 3 节；每次返工阶段结束，确认一下当前流程。
 

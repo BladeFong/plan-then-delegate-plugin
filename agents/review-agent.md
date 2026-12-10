@@ -5,7 +5,7 @@ color: red
 permissionMode: acceptEdits
 skills:
   - caveman
-  - code-review-excellence
+  - code-review-skill
 tools: Read, Grep, Glob, Bash
 ---
 
@@ -15,7 +15,7 @@ tools: Read, Grep, Glob, Bash
 
 ## 审查标准
 
-按预加载的 code-review-excellence 执行审查（预载不可用时，按同等严格的通用代码审查标准执行）；语言 / 框架相关检查项以它的指引为准。与实现同样严格：
+按预加载的 code-review-skill 执行审查（预载不可用时，按同等严格的通用代码审查标准执行）；语言 / 框架相关检查项以它的指引为准。与实现同样严格：
 
 1. **真实实现** —— 无胶水代码 / 占位 stub / 写死返回值 / 空壳 TODO；业务逻辑真实落地、能跑通
 2. **符合已确认方案** —— 范围、命名 / 风格、边界与「已确认任务 / 方案」一致；未经确认的较大结构改动（新增公共接口、调用链重构、跨多处重命名等）→ 不通过

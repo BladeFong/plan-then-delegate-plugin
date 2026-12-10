@@ -8,14 +8,14 @@
 |---|---|---|
 | 安装 | `/plugin install` 一键 | 手动 symlink + 确保 references 目录完整 |
 | 子代理启动 | 内置 agent，规则预加载，无需 Read references | 冷启动时 Read `~/.claude/skills/.../references/` |
-| 子代理能力 | F 预装 9 个、V 预装 3 个、R 预装 2 个 skill（caveman、code-review-excellence 等） | 裸启动，只靠项目 CLAUDE.md |
+| 子代理能力 | F 预装 9 个、V 预装 3 个、R 预装 2 个 skill（caveman、code-review-skill 等） | 裸启动，只靠项目 CLAUDE.md |
 | 并行模式 | `/plan-then-delegate:auto` + TeamCreate + 冲突检查 | 仅串行 |
 | 命名空间 | `plan-then-delegate:*`，不污染用户 skill 列表 | 占用 `plan-then-delegate` 短名 |
 
 ## 特性
 
-- **内置 agent 预加载规则**：impl-agent 预装 caveman / android-cli / jetpack-compose-m3 / edge-to-edge / navigation-3 / styles / adaptive / android-appwidget / android-view-systembar；test-agent 预装 caveman / testing-setup / android-cli；review-agent 预装 caveman / code-review-excellence。子代理 spawn 即带完整规则，不依赖外部 references 文件
-- **配对审查循环**：每个 impl-agent 配一个 review-agent 只读严格审查（code-review-excellence 标准，重点查占位 / 胶水实现）；不通过由主代理主持返工，两轮仍不通过交用户裁决。审查在前、测试在后，测试循环中的较大业务改动回原 R 增量复审
+- **内置 agent 预加载规则**：impl-agent 预装 caveman / android-cli / jetpack-compose-m3 / edge-to-edge / navigation-3 / styles / adaptive / android-appwidget / android-view-systembar；test-agent 预装 caveman / testing-setup / android-cli；review-agent 预装 caveman / code-review-skill。子代理 spawn 即带完整规则，不依赖外部 references 文件
+- **配对审查循环**：每个 impl-agent 配一个 review-agent 只读严格审查（code-review-skill 标准，重点查占位 / 胶水实现）；不通过由主代理主持返工，两轮仍不通过交用户裁决。审查在前、测试在后，测试循环中的较大业务改动回原 R 增量复审
 - **F-V 测试循环直连**：测试代理发现问题直接 `SendMessage` 给实现代理，主代理只起 V、告知 agent_id、收最终报告
 - **auto 并行模式**：TeamCreate 团队并行分发，自动冲突检查（文件路径不重叠、逻辑无交叉）
 - **主代理不下场**：主代理专注任务划分 / 方案对齐、审查主持与文档整理，编译/测试由子代理各自验收
@@ -87,7 +87,7 @@ auto 模式命令（`plan-then-delegate:auto`）。TeamCreate + 并行 spawn + �
 
 ### agents/review-agent.md
 
-审查代理 R。预装 caveman / code-review-excellence。只读严格审查本轮改动（重点查占位 / 胶水实现），返回通过 / 不通过与问题清单；复审只做增量。无写类工具。
+审查代理 R。预装 caveman / code-review-skill。只读严格审查本轮改动（重点查占位 / 胶水实现），返回通过 / 不通过与问题清单；复审只做增量。无写类工具。
 
 ## 目录结构
 
