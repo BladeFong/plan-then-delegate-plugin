@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- 「待确认问题」把关约束：F 仅在自身无法确定应执行方案时提出，禁止用明知不妥的方案或“维持现状”硬凑选项；主代理先判定优劣并协助定案，选项无法判定优劣或全都不妥时才向用户澄清（skills/step、commands/auto、agents/impl-agent 同步）
+
 ## 0.2.0 (2026-09-29)
 
 - 主 skill（skills/step）：新增多任务划分路径——按模块耦合度与推进顺序划分任务清单，任务内细节分析下沉给 impl-agent
