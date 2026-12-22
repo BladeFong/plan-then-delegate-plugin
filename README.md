@@ -19,6 +19,7 @@
 - **F-V 测试循环直连**：测试代理发现问题直接 `SendMessage` 给实现代理，主代理只起 V、告知 agent_id、收最终报告
 - **auto 并行模式**：TeamCreate 团队并行分发，自动冲突检查（文件路径不重叠、逻辑无交叉）
 - **主代理不下场**：主代理专注任务划分 / 方案对齐、审查主持与文档整理，编译/测试由子代理各自验收
+- **全角色共同原则**：`skills/step/references/core-principles.md` 统一“真实实现 / 问题成立性与过度设计边界 / 证据与测试边界”，内置 agent 将同一原则内联为预载规则；已成立的正确性/安全问题不得因“非机械 / 避免过度设计 / 后续优化”降级或关闭
 
 ## 安装
 
@@ -94,7 +95,7 @@ auto 模式命令（`plan-then-delegate:auto`）。TeamCreate + 并行 spawn + �
 ```
 plan-then-delegate-plugin/
 ├── .claude-plugin/{plugin.json, marketplace.json}
-├── skills/step/{SKILL.md, references/test-loop.md}
+├── skills/step/{SKILL.md, references/test-loop.md, references/core-principles.md}
 ├── agents/{impl-agent.md, test-agent.md}
 ├── commands/auto.md
 ├── README.md / CHANGELOG.md / LICENSE

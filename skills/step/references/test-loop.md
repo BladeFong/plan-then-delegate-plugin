@@ -1,5 +1,7 @@
 # 补充测试循环
 
+共享原则见 [`core-principles.md`](core-principles.md)；本文件只补充测试循环规则。
+
 仅当主代理工具列表中存在 `SendMessage` 工具时启用；否则主代理跳过本节，直接进入 SKILL.md 第 5 节。
 
 文中 F = impl-agent、V = test-agent、R = review-agent。
